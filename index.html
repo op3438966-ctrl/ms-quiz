@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Office Master Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1f8;--card:#fff;--tx:#161b2b;--mut:#6a7390;--bd:#e0e5f0;--soft:#f4f6fc;--pri:#3b5bdb;--ok:#12a150;--okb:#e2f7ea;--no:#e03131;--nob:#fde8e8;--sh:0 10px 30px rgba(40,55,110,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1020;--card:#171b2e;--tx:#eef1fb;--mut:#98a2c3;--bd:#2a3050;--soft:#1e2340;--pri:#7c93ff;--ok:#3ddc84;--okb:#10382a;--no:#ff7b7b;--nob:#40181d;--sh:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0d1020;--card:#171b2e;--tx:#eef1fb;--mut:#98a2c3;--bd:#2a3050;--soft:#1e2340;--pri:#7c93ff;--ok:#3ddc84;--okb:#10382a;--no:#ff7b7b;--nob:#40181d;--sh:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh}
+.top{background:linear-gradient(135deg,#3b5bdb,#7048e8 60%,#d6336c);color:#fff;padding:22px 16px 70px}
+.top div{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.logo{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px}
+.w{max-width:600px;margin:-48px auto 24px;padding:0 16px}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:var(--sh);animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 8px}
+.mut{color:var(--mut)}.hide{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.stat{background:var(--soft);border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.35rem}.stat span{font-size:.75rem;color:var(--mut)}
+.apps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{display:flex;align-items:center;gap:7px;background:var(--soft);border-radius:99px;padding:5px 12px 5px 5px;font-size:.85rem;font-weight:600}
+.ic{width:24px;height:24px;border-radius:7px;color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:800}
+.btn{width:100%;font:inherit;font-weight:700;font-size:1rem;color:#fff;background:linear-gradient(135deg,#3b5bdb,#7048e8);border:0;border-radius:14px;padding:15px;cursor:pointer;box-shadow:0 8px 20px rgba(80,72,230,.35);transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.cat{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem}
+.pill{background:var(--soft);border-radius:99px;padding:5px 12px;font-size:.85rem;font-weight:700}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-bottom:20px}
+.tm{font-variant-numeric:tabular-nums}.tm.warn{background:rgba(240,140,0,.18);color:#d9780a}.tm.bad{background:var(--nob);color:var(--no);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.55}}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b5bdb,#d6336c);border-radius:6px;transition:width .4s}
+h2{font-size:1.25rem;line-height:1.35;margin:0 0 18px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-weight:500;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer;transition:all .15s}
+.opt:not(:disabled):hover{border-color:var(--pri);transform:translateX(3px)}
+.opt:disabled{cursor:default}
+.l{flex:none;width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--mut)}
+.t{flex:1}.m{font-weight:800}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.ok .l{background:var(--ok);color:#fff}
+.opt.no{background:var(--nob);border-color:var(--no);color:var(--no);animation:sh .3s}
+.opt.no .l{background:var(--no);color:#fff}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ring{position:relative;width:170px;height:170px;margin:6px auto 12px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:2.3rem;line-height:1}.ring span{font-size:.85rem;color:var(--mut)}
+.res{text-align:center;font-size:1.3rem;font-weight:800;padding:13px;border-radius:14px;margin:8px 0 20px}
+.pass{background:var(--okb);color:var(--ok)}.fail{background:var(--nob);color:var(--no)}
+h3{font-size:1rem;margin:18px 0 10px}
+.br{margin-bottom:10px;font-size:.88rem}
+.br div:first-child{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
+.br .bar{height:8px;margin:0}.br .bar i{width:0}
+.rv{background:var(--soft);border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:.88rem}
+.rv small{display:block;color:var(--ok);font-weight:700;margin-top:3px}
+#rt{margin-top:18px}
+</style></head><body>
+<div class="top"><div><span class="logo">🎓</span>Office Master Quiz</div></div>
+<div class="w">
+<div id="start" class="card">
+<h1>Test your Microsoft Office skills</h1>
+<p class="mut">Answer 30 mixed questions. Green means correct, red means wrong. You have 30 minutes. Score 70% or more to pass.</p>
+<div class="stats"><div class="stat"><b>30</b><span>Questions</span></div><div class="stat"><b>4</b><span>Options each</span></div><div class="stat"><b>70%</b><span>To pass</span></div><div class="stat"><b>30</b><span>Minutes</span></div></div>
+<div class="apps" id="apps"></div>
+<button class="btn" id="go">Start Quiz →</button></div>
+<div id="quiz" class="card hide">
+<div class="row"><div class="cat"><span class="ic" id="ci"></span><span id="cn"></span></div><div class="pill" id="sp"></div></div>
+<div class="row mut" style="font-size:.85rem;font-weight:600"><span id="cnt"></span><span class="pill tm" id="tm">⏱ 30:00</span></div>
+<div class="bar"><i id="pb"></i></div>
+<h2 id="q"></h2><div id="opts"></div>
+<button class="btn hide" id="nx">Next →</button></div>
+<div id="end" class="card hide">
+<h1 style="text-align:center">Quiz Complete</h1>
+<div class="ring"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="rg" cx="85" cy="85" r="74" fill="none" stroke="var(--ok)" stroke-width="14" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" style="transition:stroke-dashoffset 1s ease"/></svg><div class="c"><b id="pc"></b><span id="sc"></span></div></div>
+<div class="res" id="rs"></div>
+<h3>Score by app</h3><div id="bd"></div>
+<div id="rvw"></div>
+<button class="btn" id="rt">Try Again ↻</button></div>
+</div>
+<script>
+const C={Excel:["#107c41","X"],PowerPoint:["#c43e1c","P"],Word:["#2b579a","W"],Teams:["#5b5fc7","T"],Office:["#d83b01","O"]};
+// Format: [App, Question, [CORRECT answer first, wrong, wrong, wrong]] - options are shuffled automatically
+const Q=[
+["Excel","Shortcut to save a workbook?",["Ctrl+S","Ctrl+P","Ctrl+O","Ctrl+N"]],
+["Excel","Which function adds a range of numbers?",["SUM","ADDALL","PLUS","TOTALS"]],
+["Excel","Every formula in Excel starts with which symbol?",["=","#","@","$"]],
+["Excel","VLOOKUP searches for a value in which column of the table?",["First (leftmost)","Last","Any column","Second"]],
+["Excel","The intersection of a row and a column is called a:",["Cell","Range","Sheet","Table"]],
+["Excel","Which function counts cells containing numbers?",["COUNT","SUM","LEN","TOTAL"]],
+["Excel","Which key toggles absolute/relative cell references?",["F4","F2","F7","F12"]],
+["Excel","Which feature summarizes large data quickly?",["PivotTable","Mail Merge","Slide Master","Track Changes"]],
+["Excel","Default file extension of an Excel workbook?",[".xlsx",".docx",".pptx",".xlmx"]],
+["Excel","If A1=40, what does =IF(A1>50,\"Pass\",\"Fail\") return?",["Fail","Pass","40","Error"]],
+["PowerPoint","Which key starts a slideshow from the beginning?",["F5","F1","F7","F10"]],
+["PowerPoint","The Animations tab is used to:",["Add motion effects to objects","Change slide size","Check spelling","Insert tables"]],
+["PowerPoint","Default file extension of a PowerPoint file?",[".pptx",".xlsx",".docx",".pdfx"]],
+["PowerPoint","Slide Master is used to:",["Control layout and formatting of all slides","Record audio only","Print handouts only","Add comments"]],
+["PowerPoint","Which shortcut starts a slideshow from the current slide?",["Shift+F5","Ctrl+F5","Alt+F5","F6"]],
+["PowerPoint","A Transition is an effect that plays:",["When moving from one slide to the next","On a single text box","Only during printing","When saving the file"]],
+["Word","Ctrl+B applies which formatting?",["Bold","Italic","Underline","Bullets"]],
+["Word","Mail Merge is mainly used to:",["Send personalized letters to many people","Merge two slides","Create charts","Sum numbers"]],
+["Word","Default file extension of a Word document?",[".docx",".xlsx",".pptx",".txtx"]],
+["Word","Ctrl+Z does what?",["Undo","Redo","Zoom","Close"]],
+["Word","Header and Footer options are found on which tab?",["Insert","Review","View","Mailings"]],
+["Word","Which key runs Spelling & Grammar check?",["F7","F3","F9","F11"]],
+["Teams","Microsoft Teams is mainly used for:",["Chat, meetings and collaboration","Database design","Photo editing","Writing code only"]],
+["Teams","Topic-based spaces inside a team are called:",["Channels","Sheets","Slides","Folders"]],
+["Teams","Shortcut to mute/unmute in a Teams meeting?",["Ctrl+Shift+M","Ctrl+M","Alt+M","Shift+F5"]],
+["Teams","Shortcut to raise your hand in a Teams meeting?",["Ctrl+Shift+K","Ctrl+Shift+H","Ctrl+R","Alt+K"]],
+["Teams","Which button lets you present your screen in a meeting?",["Share","Mute","React","Apps"]],
+["Office","Microsoft's cloud storage service is:",["OneDrive","Drive Pro","CloudDocs","BoxSync"]],
+["Office","Which Office app is used for email?",["Outlook","Access","Publisher","OneNote"]],
+["Office","Which Office app is used to build databases?",["Access","Word","Outlook","Teams"]]];
+const $=i=>document.getElementById(i);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const icon=(n,el)=>{el.style.background=C[n][0];el.textContent=C[n][1]};
+$("apps").innerHTML=Object.keys(C).map(n=>`<div class="chip"><span class="ic" style="background:${C[n][0]}">${C[n][1]}</span>${n}</div>`).join("");
+let qs,i,score,done,miss,tally,end,left,tid;
+function tick(){left=Math.max(0,Math.round((end-Date.now())/1000));const e=$("tm");e.textContent="⏱ "+String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");e.className="pill tm"+(left<=60?" bad":left<=300?" warn":"")}
+function startTimer(){clearInterval(tid);end=Date.now()+1800000;tick();tid=setInterval(()=>{tick();if(left<=0)finish(true)},500)}
+function show(id){["start","quiz","end"].forEach(x=>$(x).classList.toggle("hide",x!==id));scrollTo(0,0)}
+function start(){qs=sh(Q).map(q=>({t:q[0],q:q[1],c:q[2][0],o:sh(q[2])}));i=0;score=0;miss=[];tally={};Object.keys(C).forEach(k=>tally[k]=[0,0]);qs.forEach(q=>tally[q.t][1]++);show("quiz");load();startTimer()}
+function head(){$("cnt").textContent="Question "+(i+1)+" of "+qs.length;$("sp").textContent="Score "+score}
+function load(){const x=qs[i];done=false;head();
+$("pb").style.width=(i/qs.length*100)+"%";icon(x.t,$("ci"));$("cn").textContent=x.t;$("q").textContent=x.q;
+$("nx").classList.add("hide");$("nx").textContent=i==qs.length-1?"See Result →":"Next →";
+const o=$("opts");o.innerHTML="";
+x.o.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";
+b.innerHTML=`<span class="l">${"ABCD"[k]}</span><span class="t"></span><span class="m"></span>`;
+b.querySelector(".t").textContent=t;b.onclick=()=>pick(b,t);o.appendChild(b)})}
+function pick(b,t){if(done)return;done=true;const x=qs[i];
+const all=[...$("opts").children];
+if(t===x.c){score++;tally[x.t][0]++;b.classList.add("ok");b.querySelector(".m").textContent="✓"}
+else{b.classList.add("no");b.querySelector(".m").textContent="✕";miss.push(x);
+all.forEach(e=>{if(e.querySelector(".t").textContent===x.c){e.classList.add("ok");e.querySelector(".m").textContent="✓"}})}
+all.forEach(e=>e.disabled=true);head();$("pb").style.width=((i+1)/qs.length*100)+"%";
+$("nx").classList.remove("hide")}
+$("nx").onclick=()=>{i++;i<qs.length?load():finish()};
+function finish(t){clearInterval(tid);const used=Math.min(1800,Math.round(1800-(end-Date.now())/1000)),tt=String(Math.floor(used/60)).padStart(2,"0")+":"+String(used%60).padStart(2,"0");if(t){for(let j=done?i+1:i;j<qs.length;j++)miss.push(qs[j])}const p=Math.round(score/qs.length*100),ok=p>=70;show("end");
+$("pc").textContent=p+"%";$("sc").textContent=score+" / "+qs.length+" correct · "+tt;
+const r=$("rs");r.className="res "+(ok?"pass":"fail");
+r.textContent=(t?"⏰ Time is up! ":"")+(ok?"🎉 PASS — Well done!":"❌ FAIL — 70% needed to pass");
+const g=$("rg");g.style.stroke=ok?"var(--ok)":"var(--no)";g.style.strokeDashoffset=465;
+setTimeout(()=>g.style.strokeDashoffset=465*(1-p/100),80);
+$("bd").innerHTML=Object.keys(C).map(n=>{const[a,b]=tally[n],w=b?a/b*100:0;
+return `<div class="br"><div><span>${n}</span><span>${a}/${b}</span></div><div class="bar"><i style="width:${w}%;background:${C[n][0]}"></i></div></div>`}).join("");
+const v=$("rvw");v.innerHTML="";
+if(miss.length){v.innerHTML="<h3>Review missed questions</h3>";
+miss.forEach(m=>{const d=document.createElement("div");d.className="rv";
+d.textContent=m.q;const s=document.createElement("small");s.textContent="Correct answer: "+m.c;d.appendChild(s);v.appendChild(d)})}}
+$("go").onclick=start;$("rt").onclick=start;
+</script></body></html>
